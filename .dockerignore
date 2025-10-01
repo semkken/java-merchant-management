@@ -1,0 +1,12 @@
+target
+**/target
+**/.DS_Store
+**/.idea
+**/.vscode
+**/*.iml
+**/node_modules
+.git
+.gitignore
+README.md
+merchantdb.sql
+docker-compose.yml

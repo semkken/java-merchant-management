@@ -1,0 +1,7 @@
+CREATE TABLE IF NOT EXISTS merchants (
+    id UUID PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    phone VARCHAR(64)  NOT NULL,
+    active BOOLEAN NOT NULL
+);

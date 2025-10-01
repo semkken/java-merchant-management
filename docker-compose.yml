@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: merchant-postgres
+    environment:
+      POSTGRES_DB: merchantdb
+      POSTGRES_USER: merchant
+      POSTGRES_PASSWORD: merchant
+    volumes:
+      - merchant_pg_data:/var/lib/postgresql/data
+      - ./merchantdb.sql:/docker-entrypoint-initdb.d/001-merchantdb.sql:ro
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U merchant -d merchantdb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: merchant-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/merchantdb
+      SPRING_DATASOURCE_USERNAME: merchant
+      SPRING_DATASOURCE_PASSWORD: merchant
+      # Optional: increase Flyway logging
+      # LOGGING_LEVEL_ORG_FLYWAYDB: DEBUG
+    ports:
+      - "8080:8080"
+
+volumes:
+  merchant_pg_data:
